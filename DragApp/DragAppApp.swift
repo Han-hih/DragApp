@@ -9,9 +9,13 @@ import SwiftUI
 
 @main
 struct DragAppApp: App {
-    var body: some Scene {
-        WindowGroup {
-            ContentView()
-        }
+  @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+  @StateObject private var menuBarModel = MenuBarViewModel.shared
+  
+  var body: some Scene {
+    MenuBarExtra("DragApp", systemImage: "cursorarrow.motionlines") {
+      MenuBarView(viewModel: menuBarModel)
     }
+    .menuBarExtraStyle(.window)
+  }
 }
