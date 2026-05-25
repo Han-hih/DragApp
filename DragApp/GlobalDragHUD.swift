@@ -87,7 +87,7 @@ final class GlobalActionPanelController {
         self.viewModel = viewModel
         
         panel = NSPanel(
-            contentRect: NSRect(x: 0, y: 0, width: 300, height: 58),
+            contentRect: NSRect(x: 0, y: 0, width: 252, height: 58),
             styleMask: [.borderless, .nonactivatingPanel],
             backing: .buffered,
             defer: false
@@ -104,7 +104,7 @@ final class GlobalActionPanelController {
             rootView: GlobalActionHUDView(viewModel: viewModel) { [weak self] in
                 self?.hide()
             }
-            .frame(width: 300, height: 58, alignment: .center)
+            .frame(width: 252, height: 58, alignment: .center)
         )
     }
     
