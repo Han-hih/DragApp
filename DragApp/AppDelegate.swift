@@ -8,8 +8,12 @@
 import AppKit
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
+  private var globalDragCoordinator: GlobalDragCoordinator?
+  
   func applicationDidFinishLaunching(_ notification: Notification) {
     NSApp.setActivationPolicy(.accessory)
+    globalDragCoordinator = GlobalDragCoordinator(viewModel: MenuBarViewModel.shared)
+    globalDragCoordinator?.start()
   }
   
   func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {

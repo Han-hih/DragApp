@@ -16,6 +16,7 @@ struct MenuBarView: View {
             header
             actionButtons
             permissionCard
+            globalHudSection
             footer
         }
         .frame(width: 300)
@@ -77,6 +78,19 @@ struct MenuBarView: View {
                 viewModel.revealAppInFinder()
             }
             .buttonStyle(.bordered)
+        }
+        .padding(12)
+        .background(Color(NSColor.windowBackgroundColor))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+
+    private var globalHudSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("전역 드래그 HUD")
+                .font(.subheadline.weight(.semibold))
+            Text("이제 다른 앱에서도 드래그를 감지해 커서 위에 가로 버튼 바를 띄워요.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
         }
         .padding(12)
         .background(Color(NSColor.windowBackgroundColor))
