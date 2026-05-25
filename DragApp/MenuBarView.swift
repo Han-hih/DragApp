@@ -14,6 +14,8 @@ struct MenuBarView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             header
+            actionButtons
+            permissionCard
             footer
         }
         .frame(width: 300)
@@ -30,6 +32,57 @@ struct MenuBarView: View {
         }
     }
     
+    private var actionButtons: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("텍스트 액션")
+                .font(.subheadline.weight(.semibold))
+            
+            TextField("텍스트 입력 또는 드래그 결과", text: $viewModel.selectedText)
+                .textFieldStyle(.roundedBorder)
+            
+            HStack(spacing: 8) {
+                actionButton(title: "복사") { viewModel.copyTextToClipboard() }
+                actionButton(title: "붙여넣기") { viewModel.pasteTextIntoFrontApp() }
+            }
+            
+            HStack(spacing: 8) {
+                actionButton(title: "검색") { viewModel.searchText() }
+                actionButton(title: "지도") { viewModel.openMaps() }
+            }
+        }
+    }
+    
+    private var permissionCard: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("시스템 권한")
+                .font(.subheadline.weight(.semibold))
+            
+            Text(viewModel.accessibilityStatusMessage)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            
+            HStack(spacing: 8) {
+                Button("Accessibility 권한 요청") {
+                    viewModel.requestAccessibilityPermission()
+                }
+                .buttonStyle(.bordered)
+                
+                Button("설정 열기") {
+                    viewModel.openAccessibilitySettings()
+                }
+                .buttonStyle(.bordered)
+            }
+            
+            Button("앱 위치 Finder에서 열기") {
+                viewModel.revealAppInFinder()
+            }
+            .buttonStyle(.bordered)
+        }
+        .padding(12)
+        .background(Color(NSColor.windowBackgroundColor))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+    
     private var footer: some View {
         HStack {
             Spacer()
@@ -39,5 +92,10 @@ struct MenuBarView: View {
             .buttonStyle(.borderless)
         }
         .font(.caption)
+    }
+    
+    private func actionButton(title: String, action: @escaping () -> Void) -> some View {
+        Button(title, action: action)
+            .buttonStyle(.borderedProminent)
     }
 }
